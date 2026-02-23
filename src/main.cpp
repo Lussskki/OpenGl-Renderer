@@ -1,30 +1,29 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+
 #include <iostream>
+#include <fstream>
+#include <sstream>
+
+std::string readFile(const char* filePath)
+{
+    std::ifstream file(filePath);
+    std::stringstream buffer;
+    buffer << file.rdbuf();
+    return buffer.str();
+}
+
+std::string vertexCode = readFile("src/shaders/shader.vert");
+std::string fragmentCode = readFile("src/shaders/shader.frag");
+
+const char* vertexShaderSource = vertexCode.c_str();
+const char* fragmentShaderSource = fragmentCode.c_str();
+
 
 // Window size
 const unsigned int WIDTH = 800;
 const unsigned int HEIGHT = 600;
 
-// Vertex Shader source
-const char* vertexShaderSource = R"(
-#version 330 core
-layout (location = 0) in vec3 aPos;
-void main()
-{
-    gl_Position = vec4(aPos, 1.0);
-}
-)";
-
-// Fragment Shader source
-const char* fragmentShaderSource = R"(
-#version 330 core
-out vec4 FragColor;
-void main()
-{
-    FragColor = vec4(1.0, 0.5, 0.2, 1.0); // orange
-}
-)";
 
 int main()
 {
